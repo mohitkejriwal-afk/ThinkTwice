@@ -1,0 +1,96 @@
+/* style.css = the LOOK: colours, sizes and spacing. */
+
+/* The app's colours. Change one here and it changes everywhere. */
+:root {
+  --background: #ffd84d;
+  --card: #ffffff;
+  --text: #1d2447;
+  --main: #2f3fbf;
+  --soft: #e8ebff;
+  --answer: #d9f5df;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 28px 24px;
+  background: var(--card);
+  border-radius: 24px;
+}
+
+h1 { margin: 0; font-size: 40px; line-height: 1.1; }
+h2 { margin: 28px 0 10px; font-size: 20px; }
+.intro { margin: 10px 0 0; }
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 2px solid var(--main);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--main);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: var(--soft); }
+button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
+button:disabled { opacity: 0.65; cursor: default; }
+
+button.big, button.chosen { background: var(--main); color: white; }
+button.big { margin-top: 24px; }
+
+button.link {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-decoration: underline;
+}
+
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choices button { flex: 1 1 110px; width: auto; margin: 0; }
+
+.top-row { display: flex; justify-content: space-between; align-items: center; }
+.question { font-size: 26px; line-height: 1.35; }
+.question:focus, .answer:focus, h1:focus { outline: none; }
+
+.hint { margin: 12px 0 0; padding: 12px 16px; background: var(--soft); border-radius: 14px; }
+
+#answer-box { margin-top: 20px; padding: 20px; background: var(--answer); border-radius: 18px; }
+.answer { margin: 0; font-size: 24px; font-weight: bold; line-height: 1.3; }
+
+label { display: block; margin-top: 20px; font-weight: bold; }
+input {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 2px solid var(--main);
+  border-radius: 14px;
+  color: var(--text);
+  font: inherit;
+}
+input:focus { outline: 4px solid var(--soft); }
+#answer-form .big { margin-top: 12px; }
+#feedback { margin: 12px 0 0; font-weight: bold; }
+#feedback:empty { display: none; }
+#verdict { margin: 0 0 6px; font-weight: bold; }
